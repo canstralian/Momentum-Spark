@@ -8,7 +8,10 @@ export function getApiUrl(): string {
   let host = process.env.EXPO_PUBLIC_DOMAIN;
 
   if (!host) {
-    throw new Error("EXPO_PUBLIC_DOMAIN is not set");
+    if (typeof window !== "undefined" && window.location) {
+      return window.location.origin;
+    }
+    return "http://localhost:5000";
   }
 
   let url = new URL(`https://${host}`);

@@ -1,30 +1,51 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
+export const AppColors = {
+  primary: "#FF6B6B",
+  secondary: "#4ECDC4",
+  background: "#FFFEF9",
+  text: "#2D3748",
+  timer: "#FFA07A",
+  success: "#51CF66",
+  cardBackground: "#FFFFFF",
+  textSecondary: "#718096",
+  border: "#E2E8F0",
+};
 
 export const Colors = {
   light: {
-    text: "#11181C",
+    text: AppColors.text,
     buttonText: "#FFFFFF",
-    tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    tabIconDefault: AppColors.textSecondary,
+    tabIconSelected: AppColors.primary,
+    link: AppColors.primary,
+    backgroundRoot: AppColors.background,
+    backgroundDefault: AppColors.cardBackground,
+    backgroundSecondary: "#F7FAFC",
+    backgroundTertiary: "#EDF2F7",
+    primary: AppColors.primary,
+    secondary: AppColors.secondary,
+    timer: AppColors.timer,
+    success: AppColors.success,
+    textSecondary: AppColors.textSecondary,
+    border: AppColors.border,
   },
   dark: {
     text: "#ECEDEE",
     buttonText: "#FFFFFF",
     tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    tabIconSelected: AppColors.primary,
+    link: AppColors.primary,
+    backgroundRoot: "#1A1A1A",
+    backgroundDefault: "#2A2A2A",
+    backgroundSecondary: "#353535",
+    backgroundTertiary: "#404040",
+    primary: AppColors.primary,
+    secondary: AppColors.secondary,
+    timer: AppColors.timer,
+    success: AppColors.success,
+    textSecondary: "#9BA1A6",
+    border: "#404040",
   },
 };
 
@@ -39,15 +60,17 @@ export const Spacing = {
   "4xl": 40,
   "5xl": 48,
   inputHeight: 48,
-  buttonHeight: 52,
+  buttonHeight: 56,
+  buttonHeightSecondary: 48,
+  buttonHeightTertiary: 40,
 };
 
 export const BorderRadius = {
   xs: 8,
-  sm: 12,
-  md: 18,
-  lg: 24,
-  xl: 30,
+  sm: 10,
+  md: 12,
+  lg: 20,
+  xl: 24,
   "2xl": 40,
   "3xl": 50,
   full: 9999,
@@ -56,50 +79,76 @@ export const BorderRadius = {
 export const Typography = {
   h1: {
     fontSize: 32,
-    lineHeight: 40,
     fontWeight: "700" as const,
   },
   h2: {
     fontSize: 28,
-    lineHeight: 36,
     fontWeight: "700" as const,
   },
   h3: {
     fontSize: 24,
-    lineHeight: 32,
     fontWeight: "600" as const,
   },
   h4: {
     fontSize: 20,
-    lineHeight: 28,
     fontWeight: "600" as const,
   },
   body: {
     fontSize: 16,
-    lineHeight: 24,
     fontWeight: "400" as const,
   },
   small: {
     fontSize: 14,
-    lineHeight: 20,
+    fontWeight: "400" as const,
+  },
+  tiny: {
+    fontSize: 11,
+    fontWeight: "400" as const,
+  },
+  timer: {
+    fontSize: 72,
+    fontWeight: "700" as const,
+  },
+  chatBubble: {
+    fontSize: 16,
+    fontWeight: "400" as const,
+  },
+  button: {
+    fontSize: 16,
+    fontWeight: "500" as const,
+  },
+  helper: {
+    fontSize: 13,
     fontWeight: "400" as const,
   },
   link: {
     fontSize: 16,
-    lineHeight: 24,
     fontWeight: "400" as const,
+  },
+};
+
+export const Shadows = {
+  card: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  chatBubble: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 2,
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: "system-ui",
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: "ui-rounded",
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: "ui-monospace",
   },
   default: {
@@ -109,10 +158,9 @@ export const Fonts = Platform.select({
     mono: "monospace",
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    sans: "'Inter', 'Work Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
     serif: "Georgia, 'Times New Roman', serif",
-    rounded:
-      "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
+    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
