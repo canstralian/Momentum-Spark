@@ -1,0 +1,59 @@
+2-Minute Launchpad (task initiation / avoidance)
+
+What it is
+
+A tiny app that converts “I need to do X” into one micro-step + a 2-minute start sprint. The goal isn’t completion—it’s starting.
+
+Core loop
+	1.	User types/speaks a task: “Finish expenses.”
+	2.	AI returns:
+	•	Micro-step (the smallest physical action)
+	•	2:00 timer
+	•	After-timer prompt: “What do you see now?”
+	3.	User replies with what happened.
+	4.	AI either:
+	•	suggests the next micro-step, or
+	•	offers a “stuck” fork (clarify / reduce / ask for help / bail gracefully).
+
+Screens (minimal)
+	•	Home: big “Start something” button + optional “Continue last.”
+	•	Task input: text + mic.
+	•	Micro-step view: step + timer + “I’m stuck” + “Done.”
+	•	Post-sprint: one-line check-in + next step.
+
+Prompt design (LLM)
+
+System constraints
+	•	Always output exactly one next action.
+	•	Keep it physical and observable (“open laptop,” “locate doc,” “write title”).
+	•	Offer two modes only when needed: Fast vs Thorough.
+	•	Never shame; default to “reduce scope.”
+
+Example prompts
+	•	User: “Write proposal”
+	•	AI: “Open the proposal doc and write the heading: ‘Problem / Solution / Timeline’. Start timer.”
+	•	After: “What do you see?”
+	•	User: “Blank page, panicking”
+	•	AI: “Write one sentence: ‘This proposal asks for ___ so that ___.’”
+
+Data model (simple)
+	•	Task { id, title, created_at, context_tags?, status }
+	•	Sprint { id, task_id, start_at, duration_sec, outcome: enum(done/stuck/aborted), user_note }
+	•	Step { id, task_id, text, created_at, completed_at? }
+	•	Optional personalization:
+	•	TaskStats { task_type, median_duration, start_success_rate }
+
+MVP scope (1–2 weeks buildable)
+	•	One-shot micro-step generation
+	•	Timer + post-sprint check-in
+	•	History (last 20 tasks) + “continue”
+	•	Basic local storage
+
+Privacy defaults
+	•	Local-first by default; cloud sync optional.
+	•	If using an API LLM: send only the task text + last check-in line (no full history).
+	•	“Private mode” toggle disables analytics & long-term memory.
+
+Risk / failure modes
+	•	AI gives steps that are still too big → enforce “2-minute physical step” rule.
+	•	User gets stuck repeatedly → add “Reduce to absurdly small” option (one click).
